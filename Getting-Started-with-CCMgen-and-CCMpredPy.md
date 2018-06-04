@@ -1,4 +1,3 @@
-
 # Preparing Data
 Find an example alignment taken from the [PSICOV supplementary data](https://academic.oup.com/bioinformatics/article/28/2/184/198108#supplementary-data) in `examples/1atzA.fas`. In general, you can run CCMpredPy on any FASTA-formatted multiple sequence alignment although results will be better the more sequences you have per column in the alignment.
 
@@ -7,7 +6,7 @@ Copy over `examples/1atzA.fas` and `examples/1atzA.pdb` to a new directory `data
 
 
 
-## Computing a Contact Map with CCMpredPy and standard pseudo-likelihood maximization
+# Computing a Contact Map with CCMpredPy and standard pseudo-likelihood maximization
 
 First, we'll  use CCMpredPy to learn evolutionary couplings characteristic for our example protein family by maximizing the pseudo-likelihood of the Markov Random Field (MRF) model. 
 
@@ -66,7 +65,7 @@ We now have several new files in `data/`:
 
 
 
-## Visualizing Contact Maps
+# Visualizing Contact Maps
 
 Contact Maps that have been generated with the CCMpredPy `-m` flag can be visualized as .html file using the following command:
 
@@ -89,7 +88,7 @@ The contact map will look like this:
 
 
 
-## Inferring Couplings with CCMpredPy and Persistent Contrastive Divergenc
+# Inferring Couplings with CCMpredPy and Persistent Contrastive Divergence
 
 We can learn the coupling parameters of the Markov Random Field model using a more precise inference method that needs slightly longer run time than pseudo-likelihood maximization. 
 However, it is recommended to use evolutionary couplings inferred with persistent contrastive divergence with  CCMgen to generate new, similar protein sequences:
@@ -130,7 +129,7 @@ Writing msgpack-formatted potentials to data/1atzA.braw.gz
 We now have one additional file in the `data/` directory: `1atzA.braw.gz`, the raw coupling potentials stored in binary MessagePack format for use with CCMgen.
 
 
-## Inferring Couplings with CCMpredPy and Persistent Contrastive Divergence by Masking Non-contacts (#learn-masked-mrf)
+# Inferring MRF Model with Reduced Number of Constraints
 
 If one wishes to generate diverse alignments with CCMgen, it is helpful to reduce the number of constraints in the MRF model that would otherwise trap Gibbs sampler in local optima leading to alignments of low diversity.
 For that purpose, it is possible to specify a reference structure in form of a PDB file and a distance threshold, so that residue pairs separated by Cbeta distances larger than the threshold will obtain zero-couplings. 
@@ -241,7 +240,7 @@ Writing sampled alignment to data/1atzA.binary.fasta
 ```
 
 It is also possible to generate an alignment of the same diversity as a specified input alignment (diversity measured as Neff as defined in HHsuite package).
-Note that it is helpful to use a MRF with only a small number of coupling constraints, e.g. by learning a MRF while setting couplings for non-contacts to zero (see [Learning MRF with small number of constraints](#learn-masked-mrf)).
+Note that it is helpful to use a MRF with only a small number of coupling constraints, e.g. by learning a MRF while setting couplings for non-contacts to zero (see [Learning MRF with small number of constraints](#inferring-mrf-model-with-reduced-number-of-constraints)).
 
 
 ```bash
@@ -304,42 +303,3 @@ Writing sampled alignment to data/1atzA.binary.fixedNeff.fas
 ## Conclusion
 Getting started learning MRF models from alignments of protein families with CCMgenPy and sampling sequences with CCMgen is straightforward but there are many more options available to fine-tune the learning and sequence generation. See the [CCMgen](https://github.com/susannvorberg/CCmpredPy/wiki/CCMgen) and [CCMpredPy](https://github.com/susannvorberg/CCmpredPy/wiki/CCMpredPy) documentation for more information.
 
-
-
-
-# Example Usage via Command Line
-
-Print available command line options:
-
-	python PATH/TO/LOCAL/INSTALL/ccmpred/scripts/run_ccmpred.py -h
-	
-or
-
-    ccmpred -h
-	
-
-Per default (`--ofn-pll`) CCMpredPy maximizes the pseudo-likelihood to obtain couplings. Results differ slightly from the C implementation of [CCMpred](https://github.com/soedinglab/CCMpred) due to the following modifications:
-- single potential regularization prior is centered at ML estimate of single potentials v*
-- single potentials are initialized at v*
-- regularization strength lambda_v = 10 in order to achieve comparable results to C implementation of [CCMpred](https://github.com/soedinglab/CCMpred)
-- slight modification in the conjugate gradient optimizer compared to [libconjugrad](https://bitbucket.org/soedinglab/libconjugrad.git) used in [CCMpred](https://github.com/soedinglab/CCMpred)
-
-This command will print the optimization progress to stdout and produce the file ./example/1mkcA00.frobenius.mat:
-
-	ccmpred ./example/1mkcA00.aln ./example/1mkcA00.mat
-
-The opimization progress can be visualized as an interactive plotly graph by additionaly specifying the `--plot_opt_progress flag`. The html file containing the graph is updated during optimization and will be written to ./example/1mkcA00.opt_progress.html.
-
-	ccmpred --plot_opt_progress ./example/1mkcA00.aln ./example/1mkcA00.mat
-
-Bias correction can be switched on by using the flags `--apc` and `--entropy-correction`. Using these two additional flags will generate three contact map files: `./example/1mkcA00.frobnenius.mat`, `./example/1mkcA00.frobnenius.apc.mat` and `./example/1mkcA00.frobnenius.ec.mat`:
-
-	ccmpred --apc --entropy-correction ./example/1mkcA00.aln ./example/1mkcA00.mat
-
-Contact maps can be visualized using the script `plot_contact_map.py`. By specifying a PDB file (numbering of amino acids starting at 1!), the distance matrix is plotted in the lower right triangle. By specifying an alignment file, the percentage of gaps and the entropy are plotted as subplot.
-
-	plot_contact_map --mat-file ./example/1mkcA00.frobenius.mat --alignment-file ./example/1mkcA00.aln --pdb-file ./example/1mkcA00.pdb --plot-out ./example/ --seq-sep 4 --contact-threshold 8 --apc
-
-## License
-
-GNU Affero General Public License, Version 3.0
