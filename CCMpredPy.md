@@ -41,3 +41,23 @@ ccmpred.py data/1atzA.fasta \
 	data/1atzA.noapc.mat \
 	--write-msgpack data/1atzA.braw.gz
 ```
+
+
+
+
+# Example Usage via Command Line
+
+Print available command line options:
+
+	python PATH/TO/LOCAL/INSTALL/ccmpred/scripts/run_ccmpred.py -h
+	
+or
+
+    ccmpred -h
+	
+
+Per default (`--ofn-pll`) CCMpredPy maximizes the pseudo-likelihood to obtain couplings. Results differ slightly from the C implementation of [CCMpred](https://github.com/soedinglab/CCMpred) due to the following modifications:
+- single potential regularization prior is centered at ML estimate of single potentials v*
+- single potentials are initialized at v*
+- regularization strength lambda_v = 10 in order to achieve comparable results to C implementation of [CCMpred](https://github.com/soedinglab/CCMpred)
+- slight modification in the conjugate gradient optimizer compared to [libconjugrad](https://bitbucket.org/soedinglab/libconjugrad.git) used in [CCMpred](https://github.com/soedinglab/CCMpred)
