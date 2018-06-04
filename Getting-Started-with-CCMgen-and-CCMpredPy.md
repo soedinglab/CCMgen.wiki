@@ -1,13 +1,11 @@
-# Getting Started with CCMgen and CCMpredPy
-
-## Preparing Data
+# Preparing Data
 Find an example alignment taken from the PSICOV supplementary data in `extra/examples/1atzA.fasta`. In general, you can run CCMpred / CCMgen on any FASTA-formatted multiple sequence alignment although results will be better the more sequences you have per column in the alignment.
 
 Copy over `extra/examples/1atzA.fasta` to `data/1atzA.fasta` which will be our working directory.
 
 
 
-## Example Usage via Command Line
+# Example Usage via Command Line
 
 Print available command line options:
 
