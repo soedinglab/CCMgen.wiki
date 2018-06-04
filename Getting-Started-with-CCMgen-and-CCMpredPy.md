@@ -1,5 +1,5 @@
 # Preparing Data
-Find an example alignment taken from the PSICOV supplementary data in `extra/examples/1atzA.fasta`. In general, you can run CCMpred / CCMgen on any FASTA-formatted multiple sequence alignment although results will be better the more sequences you have per column in the alignment.
+Find an example alignment taken from the [PSICOV supplementary data](http://bioinfadmin.cs.ucl.ac.uk/downloads/PSICOV/suppdata/) in `extra/examples/1atzA.fasta`. In general, you can run CCMpred / CCMgen on any FASTA-formatted multiple sequence alignment although results will be better the more sequences you have per column in the alignment.
 
 Copy over `extra/examples/1atzA.fasta` to `data/1atzA.fasta` which will be our working directory.
 
