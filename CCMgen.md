@@ -36,22 +36,22 @@ ccmgen.py [options] rawfile outalnfile
 Both binary and star-shaped tree will be generated to have a total evolutionary depth of 1 by default. You can adjust the sampled alignment target diversity by adjusting the mutation rate parameters.
 
 ### MCMC Sampling Options:
-* `--mcmc-sample-original <aln_file>`: Sample sequences starting from original sequences.
+* `--mcmc-sample-random`: Sample sequences starting from random sequences [default]
+* `--mcmc-sample-original <aln_file>`: Sample sequences starting from sequences in `aln_file`.
+* `--mcmc-sample-random-gapped <aln_file>`: Sample sequences starting from random sequences but keeping original gap structure of sequences in `aln_file`
+* `--mcmc-burn-in <mcmc_burn_in>`: Number of Gibbs sampling steps to evolve the Markov chain before a sample is obtained.
 
-* `--mcmc-sample-random-gapped <aln_file>``: Sample sequences starting from random sequences but keeping original gap structures [default: None]
-* `--mcmc-burn-in MCMC_BURN_IN`: Number of Gibbs sampling steps before a sample is obtained.
-
-Generating a synthetic alignment as MCMC samples requires specifying a reference alignment with the `--alnfile` option.
+The options `--mcmc-sample-random`, `--mcmc-sample-original <aln_file>` and `--mcmc-sample-random-gapped <aln_file>` are mutually exclusive.
 
 
 ## Examples
 
 ### Simple example
 
-Generate sequences using potentials in `data/1atzA.braw.gz` and write results to `data/sampled.fasta`. Set mutation rate and number of sequences to match the alignment in `data/1atzA.fasta`:
+Generate sequences using potentials in `example/1atzA.braw.gz` and write results to `data/sampled.fasta`. Set the number of sequences in the synthetic alignment to match the number of sequences in `data/1atzA.fasta` and automatically determine a mutation rate so that the diversity of the generated alignment approximately matches that of `data/1atzA.fasta`:
 
 ```bash
-ccmgen.py --like-aln data/1atzA.fasta \
+ccmgen --alnfile example/1atzA.fas \
 	--tree-star \
 	--seq0-mrf 500 \
 	data/1atzA.braw.gz \
