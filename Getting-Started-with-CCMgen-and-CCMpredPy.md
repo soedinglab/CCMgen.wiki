@@ -301,5 +301,5 @@ Writing sampled alignment to data/1atzA.binary.fixedNeff.fas
 
 
 ## Conclusion
-Getting started learning MRF models from alignments of protein families with CCMgenPy and sampling sequences with CCMgen is straightforward but there are many more options available to fine-tune the learning and sequence generation. See the [CCMgen](https://github.com/susannvorberg/CCmpredPy/wiki/CCMgen) and [CCMpredPy](https://github.com/susannvorberg/CCmpredPy/wiki/CCMpredPy) documentation for more information.
+Getting started learning MRF models from alignments of protein families with CCMgenPy and sampling sequences with CCMgen is straightforward but there are many more options available to fine-tune the learning and sequence generation. See the [CCMgen](https://github.com/soedinglab/CCMgen/wiki/CCMgen) and [CCMpredPy](https://github.com/soedinglab/CCMgen/wiki/CCMpredPy) documentation for more information.
 
