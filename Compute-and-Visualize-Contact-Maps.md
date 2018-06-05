@@ -62,7 +62,7 @@ We now have several new files in `data/`:
 Contact Maps that have been generated with the CCMpredPy `-m` flag can be visualized as .html file using the following command:
 
 ```bash
-plot_ccmpred cmap \
+ccm_plot cmap \
     --mat-file data/1atzA.apc.mat
     --alignment-file data/1atzA.fas \
     --pdb-file data/1atzA.pdb \
