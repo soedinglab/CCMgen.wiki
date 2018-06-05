@@ -10,9 +10,9 @@ Copy over `examples/1atzA.fas` and `examples/1atzA.pdb` to a new directory `data
 
 # Tutorials
 
-1. [Compute and Visualize Contact Maps](https://github.com/susannvorberg/CCmpredPy/wiki/Compute-and-Visualize-Contact-Maps)
-2. [Learn Accurate Models with Persistent Contrastive Divergence](https://github.com/susannvorberg/CCmpredPy/wiki/Learn-Accurate-Models-with-Persistent-Contrastive-Divergence)
-3. [Generate Realistic Protein Alignments](https://github.com/susannvorberg/CCmpredPy/wiki/Generate-Realistic-Protein-Alignments)
+1. [Compute and Visualize Contact Maps](https://github.com/soedinglab/ccmgen/wiki/Compute-and-Visualize-Contact-Maps)
+2. [Learn Accurate Models with Persistent Contrastive Divergence](https://github.com/soedinglab/ccmgen/wiki/Learn-Accurate-Models-with-Persistent-Contrastive-Divergence)
+3. [Generate Realistic Protein Alignments](https://github.com/soedinglab/ccmgen/wiki/Generate-Realistic-Protein-Alignments)
 
 
 # Conclusion
