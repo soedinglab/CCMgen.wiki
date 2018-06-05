@@ -7,5 +7,5 @@
 2. Usage
   - [CCMpredPy](https://github.com/soedinglab/ccmgen/wiki/CCMpredPy)
   - [CCMgen](https://github.com/soedinglab/ccmgen/wiki/CCMgen)
-3. [Theoretical Background](https://github.com/soedinglab/ccmgen/wiki/theory)
+3. [Theoretical Background](https://github.com/soedinglab/ccmgen/wiki/Theoretical-Background)
 4. References
