@@ -108,19 +108,10 @@ ccmpred data/1atzA.fas \
 
 
 
-# Example Usage via Command Line
-
-Print available command line options:
-
-	python PATH/TO/LOCAL/INSTALL/ccmpred/scripts/run_ccmpred.py -h
-	
-or
-
-    ccmpred -h
-	
+# Comparison with CCMpred
 
 Per default (`--ofn-pll`) CCMpredPy maximizes the pseudo-likelihood to obtain couplings. Results differ slightly from the C implementation of [CCMpred](https://github.com/soedinglab/CCMpred) due to the following modifications:
-- single potential regularization prior is centered at ML estimate of single potentials v*
+- single potential regularization prior is centered at maximum-likleihood estimate of single potentials v*
 - single potentials are initialized at v*
-- regularization strength lambda_v = 10 in order to achieve comparable results to C implementation of [CCMpred](https://github.com/soedinglab/CCMpred)
-- slight modification in the conjugate gradient optimizer compared to [libconjugrad](https://bitbucket.org/soedinglab/libconjugrad.git) used in [CCMpred](https://github.com/soedinglab/CCMpred)
+- regularization strength lambda_v = 10 in order to achieve comparable results to C implementation of CCMpred
+- using the LBFGS optimizer instead of the conjugate gradient optimizer [libconjugrad](https://bitbucket.org/soedinglab/libconjugrad.git) used in CCMpred. LBFGS yields comparable results while being faster but requiring more memory than conjugate gradients
