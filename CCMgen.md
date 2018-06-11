@@ -39,11 +39,12 @@ The options `--mutation-rate` and `--mutation-rate-neff` are mutually exclusive 
 Both binary and star-shaped tree will be generated to have a total evolutionary depth of 1 by default. You can adjust the sampled alignment target diversity by adjusting the mutation rate parameters.
 
 ### MCMC Sampling Options:
-* `--mcmc-sample-random`: Sample sequences starting from random sequences [default]
-* `--mcmc-sample-aln`: Sample sequences starting from sequences in `aln_file` (requires `--alnfile` option).
+* `--mcmc-sample-random-gapped`: Sample sequences starting from random sequences. Gap structure of randomly selected input sequences will be copied. Gap positions are not sampled. (requires `--alnfile` option) [default]
+* `--mcmc-sample-random`: Sample sequences starting from random sequences
+* `--mcmc-sample-aln`: Sample sequences starting from sequences in `aln_file`. Gap positions are not sampled. (requires `--alnfile` option)
 * `--mcmc-burn-in <mcmc_burn_in>`: Number of Gibbs sampling steps to evolve the Markov chain before a sample is obtained.
 
-The options `--mcmc-sample-random` and `--mcmc-sample-aln` are mutually exclusive.
+The options `--mcmc-sample-random`, `--mcmc-sample-random-gapped` and `--mcmc-sample-aln` are mutually exclusive.
 
 
 ## Examples
