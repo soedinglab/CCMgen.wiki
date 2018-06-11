@@ -45,7 +45,7 @@ below value of `<decay_start>` [default: 1e-1]
 
 ### Convergence Settings
 * **Number of iterations** (`--maxit <max_it>`): The maximum number of iterations to optimize the MRF model for. [default: 2000]
-* **Early stopping** (`--early-stopping`): Stop optimizing when convergence criteria is satisfied. [default: False]
+* **Disable Early stopping** (`--no-early-stopping`): Do not stop optimizing when convergence criteria is satisfied (Only <maxit> will stop optimization). [default: False]
 * **Convergence criteria** (`--epsilon <eps>`): relative change of function value (pseudo-likelihood) or norm of parameters (contrastive divergence) in last <convergence_prev> iterations less than <eps>. [default: 1e-5]
 * **Number of previous iterations** (`--convergence_prev <convergence_prev>`): The number of previous iterations to consider for evaluating convergence criteria [default: 5]
 
