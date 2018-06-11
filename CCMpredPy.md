@@ -41,7 +41,7 @@ The LBFGS optimizer uses the `scipy.optimize.min` library with `method='L-BFGS-B
 below value of `<decay_start>` [default: 1e-1]
  * **GD: Rate of decay** (`--decay-rate <decay_rate>`): The rate of decay for the learning rate [default: 5e-6]
  * **GD: Type of decay** (`--decay-type <decay_type>`): The type of decay. One of: 'sig', 'sqrt', 'exp', 'lin' [default: 'sig']
- * **Convergence criteria** (`--epsilon <eps>`): relative change of norm of parameters in last <convergence_prev> iterations less than <eps>. [default: 1e-5]
+ * **Convergence criteria** (`--epsilon <eps>`): relative change of norm of parameters in last <convergence_prev> iterations less than <eps>. [default: 1e-8]
  * **Number of previous iterations** (`--convergence_prev <convergence_prev>`): The number of previous iterations to consider for evaluating convergence criteria [default: 5]
 
 ### Optimize with Constraints from Structure
@@ -55,7 +55,7 @@ below value of `<decay_start>` [default: 1e-1]
 
 
 ### Sequence Weighting Options
- * **'Simple' weighting** (`--wt-simple`): Use simple sequence weights calculated as w_n = 1/(1 + ID_n) where ID_n is the number of other sequences in the MSA with at least `<wt_cutoff> * 100` percent sequence identity to sequence n).
+ * **'Simple' weighting** (`--wt-simple`): Use simple sequence weights calculated as w_n = 1/(1 + ID_n) where ID_n is the number of other sequences in the MSA with at least `<wt_cutoff> * 100` percent sequence identity to sequence n). [default]
  * **Uniform weights** (`--wt-uniform`): Assign w_n = 1 to all sequences.
  * **Sequence Identity Cutoff** (`--wt-cutoff <wt_cutoff>`): Consider sequences as similar that have more than `<wt_cutoff> * 100` percent identical positions
 
