@@ -11,7 +11,7 @@ ccmpred [options] alnfile
  * **MSA format** (`--aln-format <format>`): Specify which format to parse input alignments in. Supports all [BioPython Bio.SeqIO file formats](http://biopython.org/wiki/SeqIO#File_Formats) plus `psicov`.
  * **Number of threads** (`--num-threads <n>`): The number of threads used to parallelize specific computations.
  * **Printing of logo** (`--no-logo`): Disable showing the CCMpred logo
-
+ * **Number of iterations** (`--maxit <max_it>`): The maximum number of iterations to optimize the MRF model for. [default: 2000]
 
 ### Output Options
 * **Contact matrix output** (`-m, --mat-file <matfile>`): Compute and write out contact matrix files
@@ -41,13 +41,8 @@ The LBFGS optimizer uses the `scipy.optimize.min` library with `method='L-BFGS-B
 below value of `<decay_start>` [default: 1e-1]
  * **GD: Rate of decay** (`--decay-rate <decay_rate>`): The rate of decay for the learning rate [default: 5e-6]
  * **GD: Type of decay** (`--decay-type <decay_type>`): The type of decay. One of: 'sig', 'sqrt', 'exp', 'lin' [default: 'sig']
-
-
-### Convergence Settings
-* **Number of iterations** (`--maxit <max_it>`): The maximum number of iterations to optimize the MRF model for. [default: 2000]
-* **Disable Early stopping** (`--no-early-stopping`): Do not stop optimizing when convergence criteria is satisfied (Only <maxit> will stop optimization). [default: False]
-* **Convergence criteria** (`--epsilon <eps>`): relative change of function value (pseudo-likelihood) or norm of parameters (contrastive divergence) in last <convergence_prev> iterations less than <eps>. [default: 1e-5]
-* **Number of previous iterations** (`--convergence_prev <convergence_prev>`): The number of previous iterations to consider for evaluating convergence criteria [default: 5]
+ * **Convergence criteria** (`--epsilon <eps>`): relative change of norm of parameters in last <convergence_prev> iterations less than <eps>. [default: 1e-5]
+ * **Number of previous iterations** (`--convergence_prev <convergence_prev>`): The number of previous iterations to consider for evaluating convergence criteria [default: 5]
 
 ### Optimize with Constraints from Structure
 * **PDB file** (`--pdb-file <pdbfile>`): Reference structure for protein family
