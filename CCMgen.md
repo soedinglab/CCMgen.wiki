@@ -15,7 +15,7 @@ ccmgen.py [options] rawfile outalnfile
 * `--max-gap-pos <max_gap_pos>`: Ignore alignment positions with >max_gap_pos percent gaps in aln_file. [default: 100 (no removal of gaps)]
 * `--max-gap-seq <max_gap_seq>`: Remove sequences with >max_gap_seq percent gaps in aln_file. [default: 100 (no removal of sequences)]
  * `--aln-format <format>`: Parse and write all subsequent alignment files specified on the command line in another format. Supports all [BioPython Bio.SeqIO file formats](http://biopython.org/wiki/SeqIO#File_Formats) plus `psicov`. [default: fasta]
-* `--num_threads <num_threads>`: Specify the number of threads. [default: 1]
+* `--num-threads <num_threads>`: Specify the number of threads. [default: 1]
 
 
 ### Initial Sequence Options
