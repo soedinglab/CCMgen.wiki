@@ -66,7 +66,7 @@ For that purpose, it is possible to specify a reference structure with a PDB fil
 
 ```bash
 ccmpred data/1atzA.fas --ofn-cd --persistent \
-    -b data/1atzA.braw.gz \
+    -b data/1atzA.constrained.braw.gz \
     --pdb-file data/1atzA.pdb --contact-threshold 12
 ```
 
