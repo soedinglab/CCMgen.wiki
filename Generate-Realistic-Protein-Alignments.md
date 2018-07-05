@@ -9,7 +9,7 @@ With CCMge it is possible to either generate a MCMC sample of specified size fro
 In order to generate a simple MCMC sample with 1000 sequences (sequence drawn after 500 steps of Gibbs sampling, Markov chain has been randomly initialized but gap structure of original sequence has been used) you can run:
 
 ```bash
-ccmgen data/1atzA.braw.gz data/1atzA.mcmc.fasta \
+ccmgen data/1atzA.braw.gz data/1atzA.mcmc.fas \
     --mcmc-sampling \
     --alnfile data/1atzA.fas \
     --mcmc-sample-random-gapped --mcmc-burn-in 500 --num-sequences 1000
@@ -31,15 +31,33 @@ random-gapped sequences using burn-in=500.
 sampled alignment has 1000 sequences...
 Sampled alignment has Neff 2.59408
 
-Writing sampled alignment to data/1atzA.mcmc.fasta
+Writing sampled alignment to data/1atzA.mcmc.fas
 ```
+
+### Compare MCMC Alignment Statistics to Original Alignment
+
+One way to qualitatively evaluate the precision of the learned MRF model is to compare the alignment statistics (single site amino acid frequencies, pairwise amino acid frequencies and covariances) of the original alignment that was used to learn the MRF model and the statistics of an alignment generated as MCMC sample from the model. 
+
+```bash
+ccm_plot aln-stats \
+    -o data/1atzA.pcd_mcmc_vs_original_alignment.html \
+    -a data/1atzA.fas \
+    -s data/1atzA.mcmc.fas \
+    --aln-format fasta
+```
+
+This command will generate the following plot showing good correlaton between the observed and generated alignment statistics:
+
+[[https://github.com/soedinglab/ccmgen/blob/master/example/1atzA.alignment_statistics.mcmc_pcd_vs_original.png|alt=1atzA.alignment_statistics.mcmc_pcd_vs_original]]
+
+
 
 ## Sampling Sequences along Phylogenies with CCMgen
 
 In order to generate an alignment along a certain phylogenetic topology while obeying the constraints from a MRF model you can run:
 
 ```bash
-ccmgen data/1atzA.braw.gz data/1atzA.binary.fasta \
+ccmgen data/1atzA.braw.gz data/1atzA.binary.fas \
     --tree-binary \
     --mutation-rate 3 \
     --seq0-mrf 10 \
@@ -66,7 +84,7 @@ avg number of amino acid substitutions (root -> leave): 225.0
 
 Alignment with 1024 sequences was sampled with mutation rate 3.0 and has Neff 2.60924
 
-Writing sampled alignment to data/1atzA.binary.fasta
+Writing sampled alignment to data/1atzA.binary.fas
 ```
 
 ### Generating Synthetic Alignment of Specified Diversity
