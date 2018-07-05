@@ -40,6 +40,23 @@ Writing msgpack-formatted potentials to data/1atzA.braw.gz
 
 We now have one additional file in the `data/` directory: `1atzA.braw.gz`, the raw coupling potentials stored in binary MessagePack format for use with CCMgen.
 
+# Visualize Contact Map from Raw Couplings 
+
+A contact map can also be generated directly from the binary file of raw couplings with the `--braw-file` flag like this:
+
+```bash
+ccm_plot cmap --braw-file data/1atzA.braw.gz \
+    --alignment-file data/1atzA.fas \
+    --pdb-file data/1atzA.pdb \
+    --plot-file data/1atzA.pcd.apc.html \
+    --seq-sep 4 --contact-threshold 8 \
+    --apc
+```
+
+This command will generate the following contact map:
+
+[[https://github.com/soedinglab/ccmgen/blob/master/example/1atzA.pcd.apc.png|alt=1atzA.pcd.apc.png]]
+
 
 # Inferring MRF Model with Reduced Number of Constraints
 
