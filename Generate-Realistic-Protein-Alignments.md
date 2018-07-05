@@ -4,6 +4,8 @@
 
 With CCMge it is possible to either generate a MCMC sample of specified size from a MRF model or generate a sequence sample along a predefined phylogeny (idealized binary/star tree or topology read from Newick file). 
 
+## MCMC sampling with CCMgen
+
 In order to generate a simple MCMC sample with 1000 sequences (sequence drawn after 500 steps of Gibbs sampling, Markov chain has been randomly initialized but gap structure of original sequence has been used) you can run:
 
 ```bash
@@ -31,6 +33,8 @@ Sampled alignment has Neff 2.59408
 Writing sampled alignment to data/1atzA.mcmc.fasta
 ```
 
+## Sampling Sequences along Phylogenies with CCMgen
+
 In order to generate an alignment along a certain phylogenetic topology while obeying the constraints from a MRF model you can run:
 
 ```bash
@@ -54,25 +58,27 @@ Using 1 threads for OMP parallelization.
 Successfully loaded model parameters from data/1atzA.braw.gz.
 Created binary tree with 1024 leaves, 2048 nodes, avg branch length=0.1, depth_min=1.0000e+00, depth_max=1.0000e+00
 
-Ancestor sequence (polyA --> 10 gibbs steps --> seq0) : QPTDLVFLIDGSWSIRRNVFELVKRFLSRVVDALDIGPDSTRVALVQYSSDPRLEFLLNSHGDKNSLLQAIARLQ
+Ancestor sequence (polyA --> 10 gibbs steps --> seq0) :
+KKADIYFLLDGSESVGTDNFETMRHFISRVAEMFDIGFDKVRIGVVQYSRVIHLEFSLNAFSTKEALIAAIDNIQ
 avg number of amino acid substitutions (parent -> child): 23.0
 avg number of amino acid substitutions (root -> leave): 225.0
 
-Alignment was sampled with mutation rate 3.0 and has Neff 2.2551
+Alignment with 1024 sequences was sampled with mutation rate 3.0 and has Neff 2.60924
 
 Writing sampled alignment to data/1atzA.binary.fasta
-
 ```
+
+### Generating Synthetic Alignment of Specified Diversity
 
 It is also possible to generate an alignment of the same diversity as a specified input alignment (diversity measured as Neff as defined in HHsuite package).
 Note that it is helpful to use a MRF with only a small number of coupling constraints, e.g. by learning a MRF while setting couplings for non-contacts to zero (see [Learning MRF with small number of constraints](#inferring-mrf-model-with-reduced-number-of-constraints)).
 
 
 ```bash
-ccmgen data/1atzA.braw.gz data/1atzA.binary.fixedNeff.fas \
+ccmgen data/1atzA.constrained.braw.gz data/1atzA.binary.fixedNeff.fas \
     --tree-binary \
     --mutation-rate-neff \
-    --alnfile data/1atzA.fas
+    --alnfile data/1atzA.fas \
     --seq0-mrf 10 \
     --num-sequences 1024
 ```
