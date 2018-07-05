@@ -26,7 +26,8 @@ Using 1 threads for OMP parallelization.
 Alignment has diversity [sqrt(N)/L]=0.739 and Neff(HHsuite-like)=5.492.
 
 Successfully loaded model parameters from data/1atzA.braw.gz.
-Start sampling 1000 sequences according to model starting with random-gapped sequences using burn-in=500.
+Start sampling 1000 sequences according to model starting with 
+random-gapped sequences using burn-in=500.
 sampled alignment has 1000 sequences...
 Sampled alignment has Neff 2.59408
 
@@ -95,37 +96,33 @@ Using 1 threads for OMP parallelization.
 1atzA is of length L=75 and there are 3068 sequences in the alignment.
 Alignment has diversity [sqrt(N)/L]=0.739 and Neff(HHsuite-like)=5.492.
 
-Successfully loaded model parameters from data/1atzA.braw.gz.
-Created binary tree with 1024 leaves, 2048 nodes, avg branch length=0.1, depth_min=1.0000e+00, depth_max=1.0000e+00
+Successfully loaded model parameters from data/1atzA.constrained.braw.gz.
+Created binary tree with 4096 leaves, 8192 nodes, avg branch length=0.083, depth_min=1.000e+00, depth_max=1.000e+00
 
 
-Sample sequences to generate alignment with target Neff~5.49181...
+Sample alignment of 3068 protein sequences with target Neff~5.49181...
 
-Ancestor sequence (polyA --> 10 gibbs steps --> seq0) : RTTDLILLLDASDSVSRTYWQLMKDFTESFARNFYVYPVLARIGLLEYAGDPQVEIGLNDYGNNKDLLKALDSLK
-avg number of amino acid substitutions (parent -> child): 8.0
+Ancestor sequence (polyA --> 10 gibbs steps --> seq0) :
+KEFDIVFLVDGSTSISQTKWEVMKPFLKKLAGGMNVSSSSYHVGLIQYSRTNQIHFNLDTHPYAKLVLVAIKDMQ
+avg number of amino acid substitutions (parent -> child): 6.0
 avg number of amino acid substitutions (root -> leave): 75.0
-Alignment was sampled with mutation rate 1 and has Neff 3.9756 (ΔNeff [%] = 27.608)
+Alignment with 3068 sequences was sampled with mutation rate 1 and has Neff 3.67 (ΔNeff [%] = 33.172)
 
-Ancestor sequence (polyA --> 10 gibbs steps --> seq0) : QMMDLYMLLDGSGSVGLGNMNKLRSFAIDLFERLTIGPEAIQLAALQFARRASVAFSFGEANSKESMLEELRKLQ
-avg number of amino acid substitutions (parent -> child): 10.0
-avg number of amino acid substitutions (root -> leave): 98.0
-Alignment was sampled with mutation rate 1.31 and has Neff 4.1846 (ΔNeff [%] = 23.802)
-
-Ancestor sequence (polyA --> 10 gibbs steps --> seq0) : RQLDVALALDSSSSIGTDEFETMKGFLRSMTNSLDVGGTATRLALLFYSSRSKTEISFTSHTNREEVLREIRRMQ
-avg number of amino acid substitutions (parent -> child): 14.0
-avg number of amino acid substitutions (root -> leave): 142.0
-Alignment was sampled with mutation rate 1.9 and has Neff 5.2428 (ΔNeff [%] = 4.5344)
+Ancestor sequence (polyA --> 10 gibbs steps --> seq0) :
+QPMDIAFVIDGSSNTAFDGFRQIRPFLVSFVSQIELRPGSIRVGVVQYSREPQLELPLNAHDDLSGVLNAIRDIQ
+avg number of amino acid substitutions (parent -> child): 9.0
+avg number of amino acid substitutions (root -> leave): 107.0
+Alignment with 3068 sequences was sampled with mutation rate 1.43 and has Neff 4.2376 (ΔNeff [%] = 22.838)
 
 [ removed the sampling output for brevity ]
 
-Ancestor sequence (polyA --> 10 gibbs steps --> seq0) : RPIDFGFLLDASSSISVYDFRLALAFIQAVTSSFDLFWNRMRYSLVKYSDQPVVGLTLTDWETINEIMDAIKNVQ
-avg number of amino acid substitutions (parent -> child): 14.0
-avg number of amino acid substitutions (root -> leave): 135.0
-Alignment was sampled with mutation rate 1.8 and has Neff 5.5054 (ΔNeff [%] = -0.24752)
-
+Ancestor sequence (polyA --> 10 gibbs steps --> seq0) :
+QKADLVFLIDASSSITNVDYSKTIDFIESVVRRFDIGPDGVQVGLITYSDVPELLIPLNKFRTKTKVLNAVRRVQ
+avg number of amino acid substitutions (parent -> child): 19.0
+avg number of amino acid substitutions (root -> leave): 232.0
+Alignment with 3068 sequences was sampled with mutation rate 3.1 and has Neff 5.531 (ΔNeff [%] = -0.71374)
 
 Writing sampled alignment to data/1atzA.binary.fixedNeff.fas
-
 
 ```
 
