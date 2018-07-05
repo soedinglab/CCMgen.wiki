@@ -61,11 +61,11 @@ This command will generate the following contact map:
 # Inferring MRF Model with Reduced Number of Constraints
 
 If one wishes to generate diverse alignments with CCMgen, it is helpful to reduce the number of constraints in the MRF model that would otherwise trap Gibbs sampler in local optima leading to alignments of low diversity.
-For that purpose, it is possible to specify a reference structure in form of a PDB file and a distance threshold, so that residue pairs separated by Cbeta distances larger than the threshold will obtain zero-couplings. 
+For that purpose, it is possible to specify a reference structure with a PDB file and a distance threshold, so that residue pairs separated by C_beta distances larger than the threshold will obtain zero-couplings. 
 
 
 ```bash
-ccmpred data/1atzA.fas --ofn-cd --persistent --alg-gd \
+ccmpred data/1atzA.fas --ofn-cd --persistent \
     -b data/1atzA.braw.gz \
     --pdb-file data/1atzA.pdb --contact-threshold 12
 ```
