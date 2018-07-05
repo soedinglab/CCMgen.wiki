@@ -15,9 +15,9 @@ ccmpred data/1atzA.fas --ofn-pll\
 CCMpredPy output will show as follows:
 
 ```bash
-  ┏━╸┏━╸┏┳┓┏━┓┏━┓┏━╸╺┳┓  version 1.0.0
-  ┃  ┃  ┃┃┃┣━┛┣┳┛┣╸  ┃┃  Vorberg, Seemayer and Soeding (2018)
-  ┗━╸┗━╸╹ ╹╹  ╹┗╸┗━╸╺┻┛  https://github.com/soedinglab/ccmgen
+  ┏━╸┏━╸┏┳┓┏━┓┏━┓┏━╸╺┳┓┏━┓╻ ╻  version 1.0.0
+  ┃  ┃  ┃┃┃┣━┛┣┳┛┣╸  ┃┃┣━┛┗┳┛  Vorberg, Seemayer and Soeding (2018)
+  ┗━╸┗━╸╹ ╹╹  ╹┗╸┗━╸╺┻┛╹   ╹   https://github.com/soedinglab/ccmgen
 
 Using 1 threads for OMP parallelization.
 1atzA is of length L=75 and there are 3068 sequences in the alignment.
