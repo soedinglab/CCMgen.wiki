@@ -5,9 +5,9 @@ First, we'll  use CCMpredPy to learn evolutionary couplings characteristic for o
 A contact map can be computed from the coupling coefficients of the MRF using the standard L2 norm score. Typically, corrections are applied to this matrix to remove entropy and phylogenetic bias.
 
 ```bash
-ccmpred data/1atzA.fas --ofn-pll\
+ccmpred data/1atzA.fas --ofn-pll \
         --plot-opt-progress data/1atzA.log.html \
-        -m data/1atzA.noapc.mat \
+        -m data/1atzA.raw.mat \
         --apc data/1atzA.apc.mat \
         --entropy-correction data/1atzA.ec.mat \
 ```
@@ -42,14 +42,14 @@ Apply Average Product Correction (APC).
 Apply entropy correction (using 20 states and log2).
 
 Writing contact matrices to:
-        data/1atzA.noapc.mat
+        data/1atzA.raw.mat
         data/1atzA.apc.mat
         data/1atzA.ec.mat
 
 ```
 
 We now have several new files in `data/`: 
-- a summed contact score matrix `1atzA.noapc.mat` with raw contact scores
+- a summed contact score matrix `1atzA.raw.mat` with raw contact scores
 - a summed contact score matrix `1atzA.apc.mat` with contact scores that have been corrected with the Average Product Correction (APC)
 - a summed contact score matrix `1atzA.ec.mat` with contact scores that have been corrected for entropy bias
 - an interactive html file `1atzA.log.html` visualizing the optimization log
@@ -63,10 +63,10 @@ Contact Maps that have been generated with the CCMpredPy `-m` flag can be visual
 
 ```bash
 ccm_plot cmap \
-    --mat-file data/1atzA.apc.mat
+    --mat-file data/1atzA.apc.mat \
     --alignment-file data/1atzA.fas \
     --pdb-file data/1atzA.pdb \
-    --plot-file data/ 1atzA.apc.html \
+    --plot-file data/1atzA.apc.html \
     --seq-sep 4 --contact-threshold 8
 ```
 
